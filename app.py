@@ -55,6 +55,17 @@ Weiter unten: die Kurve über die Fahrzeugzahl, drei **🔬 Experimente**, **�
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/einbahn-gaenge-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+In einem erfundenen Lager fahren Fahrzeuge durch Gänge zu immer neuen Zielen. In schmalen Gängen können sich zwei von vorn begegnen, und keines kommt vorbei. Eine **Einbahn** verhindert das: Jeder Gang wird nur noch in eine Richtung befahren, und bloßes Warten vor einem besetzten Feld kann dann genügen. Dafür werden die **Wege länger**. Die Demo stellt das neben **freie Gänge**, in denen die Fahrzeuge abgestimmt ausweichen, und zählt, wie viele Ziele erreicht werden. In den Messläufen mit schmalen Gängen lagen bei wenig Verkehr die freien Gänge vorn, bei dichtem Verkehr die Einbahn mit abwechselnden Richtungen. Mit zwei Spuren je Gang lagen meist die freien Gänge vorn. Beim Warten muss außerdem ein **Kreis** wartender Fahrzeuge gemeinsam weiterrücken dürfen, sonst kann er für immer stehen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/einbahn-gaenge-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Demo", expanded=True):
     st.markdown(
         """
@@ -271,6 +282,25 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/einbahn-gaenge-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Fläche, eine Verkehrsordnung, eine Zahl von Fahrzeugen und zufällige Ziele. Gesucht ist, wie viele Ziele die Fahrzeuge zusammen je Takt erreichen.
+
+| Symbol | Bedeutung |
+|---|---|
+| $V$ | befahrbare Felder |
+| $A \subseteq V \times V$ | erlaubte Fahrten (benachbarte Felder, in Fahrtrichtung) |
+| $p_i(t)$, $z_i(t)$ | Feld und Ziel des Fahrzeugs $i$ in Takt $t$ |
+| $d(v, z)$ | Zahl der Fahrten auf dem kürzesten erlaubten Weg von $v$ nach $z$ |
+| $a(t)$ | Zahl der Fahrzeuge, die in Takt $t$ ihr Ziel erreichen |
+| $D$ | erreichte Ziele je Takt |
+| $N$ | Zahl der Fahrzeuge |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/einbahn-gaenge-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind eine Fläche, eine Verkehrsordnung, eine Zahl von Fahrzeugen und zufällige Ziele. Gesucht ist, wie viele Ziele die
